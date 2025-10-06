@@ -1,0 +1,223 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    color: #0f172a;
+    background: #f8fafc;
+}
+
+.app-header,
+.app-footer {
+    padding: 16px 20px;
+}
+
+.app-header h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.app-header p {
+    margin: 0;
+    color: #475569;
+}
+
+.app-footer {
+    color: #64748b;
+}
+
+.app-main {
+    padding: 0 20px 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, transform 0.02s ease;
+    font-weight: 600;
+}
+
+.btn:hover {
+    box-shadow: 0 1px 0 0 #cbd5e1 inset, 0 1px 2px rgba(2, 6, 23, 0.06);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(#111827, #0b1220);
+    color: #fff;
+    border-color: #0b1220;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.2) inset, 0 2px 8px rgba(2, 6, 23, 0.2);
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+}
+
+.file-label input[type="file"] {
+    display: none;
+}
+
+.file-label .btn {
+    display: inline-flex;
+}
+
+.workspace {
+    width: 100%;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 10;
+    background: repeating-conic-gradient(#f1f5f9 0% 25%, #e2e8f0 0% 50%) 50% / 24px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04);
+}
+
+#sourceImage {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.crop {
+    position: absolute;
+    border: 2px dashed rgba(15, 23, 42, 0.8);
+    background: rgba(15, 23, 42, 0.05);
+    cursor: move;
+    touch-action: none;
+}
+
+.crop.hidden {
+    display: none;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Handles */
+.handles {
+    position: absolute;
+    inset: 0;
+}
+
+.handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #0ea5e9;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(2, 6, 23, .2);
+}
+
+.handle.n {
+    top: -6px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: ns-resize;
+}
+
+.handle.s {
+    bottom: -6px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    cursor: ns-resize;
+}
+
+.handle.w {
+    left: -6px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    cursor: ew-resize;
+}
+
+.handle.e {
+    right: -6px;
+    top: 50%;
+    transform: translate(50%, -50%);
+    cursor: ew-resize;
+}
+
+.handle.nw {
+    top: -6px;
+    left: -6px;
+    cursor: nwse-resize;
+}
+
+.handle.ne {
+    top: -6px;
+    right: -6px;
+    cursor: nesw-resize;
+}
+
+.handle.sw {
+    bottom: -6px;
+    left: -6px;
+    cursor: nesw-resize;
+}
+
+.handle.se {
+    bottom: -6px;
+    right: -6px;
+    cursor: nwse-resize;
+}
+
+/* Help text for accessibility hidden visually but readable by screen-readers if needed */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

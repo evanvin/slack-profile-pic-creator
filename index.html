@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slack Profile Pic Creator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>Slack Profile Pic Creator</h1>
+        <p>Load a photo, position the square crop with the grid, then export a 512×512 image.</p>
+    </header>
+
+    <main class="app-main">
+        <section class="controls">
+            <label class="file-label">
+                <input id="fileInput" type="file" accept="image/*" />
+                <span class="btn">Choose Image…</span>
+            </label>
+            <button id="resetBtn" class="btn btn-secondary" disabled>Reset</button>
+            <button id="exportBtn" class="btn btn-primary" disabled>Convert to 512×512</button>
+        </section>
+
+        <section class="workspace">
+            <div id="imageStage" class="stage">
+                <img id="sourceImage" alt="Loaded" />
+                <div id="crop" class="crop hidden" role="region" aria-label="Crop area" aria-live="polite">
+                    <div class="handles">
+                        <div class="handle nw" data-dir="nw" title="Resize"></div>
+                        <div class="handle ne" data-dir="ne" title="Resize"></div>
+                        <div class="handle sw" data-dir="sw" title="Resize"></div>
+                        <div class="handle se" data-dir="se" title="Resize"></div>
+                        <div class="handle n" data-dir="n" title="Resize"></div>
+                        <div class="handle s" data-dir="s" title="Resize"></div>
+                        <div class="handle w" data-dir="w" title="Resize"></div>
+                        <div class="handle e" data-dir="e" title="Resize"></div>
+                    </div>
+                    <svg class="grid" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <small>Tip: drag to move, use handles to resize. The crop stays square and within the image.</small>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
